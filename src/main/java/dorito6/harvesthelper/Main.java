@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class Main implements ModInitializer {
@@ -25,6 +26,11 @@ public class Main implements ModInitializer {
 					System.out.println("cropblock");
 					if (whatrublocky.getValue(net.minecraft.world.level.block.CropBlock.AGE) == net.minecraft.world.level.block.CropBlock.MAX_AGE){
 						System.out.println("grownboi");
+
+						BlockState babyboi = whatrublocky.setValue(net.minecraft.world.level.block.CropBlock.AGE, 0);
+						world.setBlockAndUpdate(whererublocky, babyboi);
+
+
 					}
 			}
 
