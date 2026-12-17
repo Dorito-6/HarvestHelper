@@ -2,8 +2,10 @@ package dorito6.harvesthelper;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class Main implements ModInitializer {
 	@Override
@@ -14,6 +16,14 @@ public class Main implements ModInitializer {
 		if(world.isClientSide()) return InteractionResult.PASS;
 		if(InteractionHand.OFF_HAND == hand) return InteractionResult.PASS;
        System.out.println("hit");
+
+	  BlockPos whererublocky = hit.getBlockPos();
+	  BlockState whatrublocky = world.getBlockState(whererublocky);
+	  if(whatrublocky.getBlock() instanceof net.minecraft.world.level.block.CropBlock cropBlock) {
+
+		System.out.println("cropblock");
+	  }
+	  
 	   return InteractionResult.PASS;
 	});
 }
