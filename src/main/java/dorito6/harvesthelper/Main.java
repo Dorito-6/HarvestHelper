@@ -1,10 +1,13 @@
 package dorito6.harvesthelper;
-
+import java.util.List;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -29,7 +32,9 @@ public class Main implements ModInitializer {
 
 						BlockState babyboi = whatrublocky.setValue(net.minecraft.world.level.block.CropBlock.AGE, 0);
 						world.setBlockAndUpdate(whererublocky, babyboi);
-
+                        
+						List<ItemStack> drops = Block.getDrops(whatrublocky, (ServerLevel) world, whererublocky, null);
+                          System.out.println(drops);
 
 					}
 			}
