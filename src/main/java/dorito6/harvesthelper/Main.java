@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,7 +37,15 @@ public class Main implements ModInitializer {
 						List<ItemStack> drops = Block.getDrops(whatrublocky, (ServerLevel) world, whererublocky, null);
                           System.out.println(drops);
 
-					}
+						  for (ItemStack drop : drops) {
+							if (drop.is(Items.WHEAT_SEEDS)) {
+						       drop.shrink(1);
+							   break;
+							}
+						}
+						 System.out.println(drops);
+					
+				}
 			}
 
 			return InteractionResult.PASS;
