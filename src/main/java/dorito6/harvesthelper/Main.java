@@ -6,9 +6,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -37,8 +39,22 @@ public class Main implements ModInitializer {
 						List<ItemStack> drops = Block.getDrops(whatrublocky, (ServerLevel) world, whererublocky, null);
                           System.out.println(drops);
 
+						  Item seedItem = Items.WHEAT_SEEDS;
+
+						  if (whatrublocky.is(Blocks.WHEAT)){
+							seedItem = Items.WHEAT_SEEDS;
+						  }
+						  else if (whatrublocky.is(Blocks.CARROTS)){
+							seedItem = Items.CARROT;
+						  }
+						  else if (whatrublocky.is(Blocks.POTATOES)){
+							seedItem = Items.POTATO;
+						  }	
+
+						  
+
 						  for (ItemStack drop : drops) {
-							if (drop.is(Items.WHEAT_SEEDS)) {
+							if (drop.is(seedItem)) {
 						       drop.shrink(1);
 							   break;
 							}
@@ -47,6 +63,8 @@ public class Main implements ModInitializer {
 						 
 						  for (ItemStack drop : drops) {
 						     player.getInventory().add(drop);
+
+							 return InteractionResult.SUCCESS;
 						}
 					
 				}
