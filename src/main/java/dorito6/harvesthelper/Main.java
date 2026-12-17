@@ -44,6 +44,10 @@ public class Main implements ModInitializer {
 							}
 						}
 						 System.out.println(drops);
+						 
+						  for (ItemStack drop : drops) {
+						     player.getInventory().add(drop);
+						}
 					
 				}
 			}
