@@ -11,20 +11,24 @@ public class Main implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		System.out.println("ITWORKS");
-	
-	UseBlockCallback.EVENT.register((player, world, hand, hit)->{
-		if(world.isClientSide()) return InteractionResult.PASS;
-		if(InteractionHand.OFF_HAND == hand) return InteractionResult.PASS;
-       System.out.println("hit");
 
-	  BlockPos whererublocky = hit.getBlockPos();
-	  BlockState whatrublocky = world.getBlockState(whererublocky);
-	  if(whatrublocky.getBlock() instanceof net.minecraft.world.level.block.CropBlock cropBlock) {
+		UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
+			if (world.isClientSide())
+				return InteractionResult.PASS;
+			if (InteractionHand.OFF_HAND == hand)
+				return InteractionResult.PASS;
+			System.out.println("hit");
 
-		System.out.println("cropblock");
-	  }
-	  
-	   return InteractionResult.PASS;
-	});
-}
+			BlockPos whererublocky = hit.getBlockPos();
+			BlockState whatrublocky = world.getBlockState(whererublocky);
+			if (whatrublocky.getBlock() instanceof net.minecraft.world.level.block.CropBlock) { 
+					System.out.println("cropblock");
+					if (whatrublocky.getValue(net.minecraft.world.level.block.CropBlock.AGE) == net.minecraft.world.level.block.CropBlock.MAX_AGE){
+						System.out.println("grownboi");
+					}
+			}
+
+			return InteractionResult.PASS;
+		});
+	}
 }
