@@ -30,6 +30,10 @@ public class Main implements ModInitializer {
 			BlockState whatrublocky = world.getBlockState(whererublocky);
 			if (whatrublocky.getBlock() instanceof net.minecraft.world.level.block.CropBlock) { 
 					System.out.println("cropblock");
+
+                    if(whatrublocky.getBlock() == Blocks.WHEAT || whatrublocky.getBlock() == Blocks.CARROTS || whatrublocky.getBlock() == Blocks.POTATOES){
+
+					 
 					if (whatrublocky.getValue(net.minecraft.world.level.block.CropBlock.AGE) == net.minecraft.world.level.block.CropBlock.MAX_AGE){
 						System.out.println("grownboi");
 
@@ -63,10 +67,10 @@ public class Main implements ModInitializer {
 						 
 						  for (ItemStack drop : drops) {
 						     player.getInventory().add(drop);
-
-							 return InteractionResult.SUCCESS;
 						}
-					
+
+						return InteractionResult.SUCCESS;
+					}
 				}
 			}
 
