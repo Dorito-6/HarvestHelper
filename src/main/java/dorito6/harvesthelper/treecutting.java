@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,6 +38,7 @@ public class treecutting {
                        world.destroyBlock(currentPos, true);
                        currentPos = currentPos.above();
                         count++;
+                        player.getMainHandItem().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
                     }
                     System.out.println(count);
                 } 

@@ -91,5 +91,6 @@ public class Main implements ModInitializer {
 		});
 
 		treecutting.register();
+		shoveldigging.register();
 	}
 }
