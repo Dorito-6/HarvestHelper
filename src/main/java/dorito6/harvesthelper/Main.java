@@ -7,6 +7,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -78,17 +79,17 @@ public class Main implements ModInitializer {
 
 						world.playSound(null, whererublocky, whatrublocky.getSoundType().getBreakSound(), player.getSoundSource(), 1.0F, 1.0F);
                         ((ServerLevel)world).sendParticles(ParticleTypes.HAPPY_VILLAGER, whererublocky.getX() + 0.5D, whererublocky.getY() + 0.5D, whererublocky.getZ() + 0.5D, 6, 0.3D, 0.2D, 0.3D, 0.2D);
+						
+						player.getMainHandItem().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
 						return InteractionResult.SUCCESS;
+
 					}
 				}
 			}
 
 			return InteractionResult.PASS;
 		});
-	}
 
-	private Object getSoundType(BlockState whatrublocky) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'getSoundType'");
+		treecutting.register();
 	}
 }
