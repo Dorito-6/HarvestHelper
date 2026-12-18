@@ -1,10 +1,12 @@
 package dorito6.harvesthelper;
 
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class treecutting {
 
@@ -12,17 +14,22 @@ public class treecutting {
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
             if (world.isClientSide())
                 return;
-
+               System.out.println("blockbroken");
             if (player.isCrouching() == false)
             return;
 
             if (player.getMainHandItem().getItem() != Items.WOODEN_AXE && player.getMainHandItem().getItem() != Items.STONE_AXE && player.getMainHandItem().getItem() != Items.GOLDEN_AXE && player.getMainHandItem().getItem() != Items.IRON_AXE && player.getMainHandItem().getItem() != Items.DIAMOND_AXE && player.getMainHandItem().getItem() != Items.NETHERITE_AXE)
 				return;
 
-                System.out.println("blockbroken");
 
             if (state.is(BlockTags.LOGS) ) {
                 System.out.println("treecut");
+
+                BlockPos above = pos.above();
+                BlockState aboveState = world.getBlockState(above);
+                if (aboveState.is(BlockTags.LOGS)) {
+                System.out.println("log above!");
+                } 
             }
         });
     }
