@@ -24,6 +24,10 @@ public class Main implements ModInitializer {
 				return InteractionResult.PASS;
 			if (InteractionHand.OFF_HAND == hand)
 				return InteractionResult.PASS;
+			if (player.isCrouching())
+				return InteractionResult.PASS;
+			if (player.getMainHandItem().getItem() != Items.WOODEN_HOE && player.getMainHandItem().getItem() != Items.IRON_HOE && player.getMainHandItem().getItem() != Items.DIAMOND_HOE && player.getMainHandItem().getItem() != Items.NETHERITE_HOE)
+				return InteractionResult.PASS;
 			System.out.println("hit");
 
 			BlockPos whererublocky = hit.getBlockPos();
