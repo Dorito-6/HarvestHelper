@@ -3,9 +3,11 @@ import java.util.List;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,10 +26,11 @@ public class Main implements ModInitializer {
 				return InteractionResult.PASS;
 			if (InteractionHand.OFF_HAND == hand)
 				return InteractionResult.PASS;
-			if (player.isCrouching())
+			 if (player.isCrouching())
 				return InteractionResult.PASS;
-			if (player.getMainHandItem().getItem() != Items.WOODEN_HOE && player.getMainHandItem().getItem() != Items.IRON_HOE && player.getMainHandItem().getItem() != Items.DIAMOND_HOE && player.getMainHandItem().getItem() != Items.NETHERITE_HOE)
+			if (player.getMainHandItem().getItem() != Items.WOODEN_HOE && player.getMainHandItem().getItem() != Items.STONE_HOE && player.getMainHandItem().getItem() != Items.GOLDEN_HOE && player.getMainHandItem().getItem() != Items.IRON_HOE && player.getMainHandItem().getItem() != Items.DIAMOND_HOE && player.getMainHandItem().getItem() != Items.NETHERITE_HOE)
 				return InteractionResult.PASS;
+
 			System.out.println("hit");
 
 			BlockPos whererublocky = hit.getBlockPos();
@@ -73,6 +76,8 @@ public class Main implements ModInitializer {
 						     player.getInventory().add(drop);
 						}
 
+						world.playSound(null, whererublocky, whatrublocky.getSoundType().getBreakSound(), player.getSoundSource(), 1.0F, 1.0F);
+                        ((ServerLevel)world).sendParticles(ParticleTypes.HAPPY_VILLAGER, whererublocky.getX() + 0.5D, whererublocky.getY() + 0.5D, whererublocky.getZ() + 0.5D, 6, 0.3D, 0.2D, 0.3D, 0.2D);
 						return InteractionResult.SUCCESS;
 					}
 				}
@@ -80,5 +85,10 @@ public class Main implements ModInitializer {
 
 			return InteractionResult.PASS;
 		});
+	}
+
+	private Object getSoundType(BlockState whatrublocky) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'getSoundType'");
 	}
 }
