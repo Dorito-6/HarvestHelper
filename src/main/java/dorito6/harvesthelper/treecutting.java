@@ -28,7 +28,17 @@ public class treecutting {
                 BlockPos above = pos.above();
                 BlockState aboveState = world.getBlockState(above);
                 if (aboveState.is(BlockTags.LOGS)) {
-                System.out.println("log above!");
+                System.out.println("log abovE");
+
+                BlockPos currentPos = pos.above();
+                int count = 0;       
+
+                while (world.getBlockState(currentPos).is(BlockTags.LOGS) && count < 100) {
+                       world.destroyBlock(currentPos, true);
+                       currentPos = currentPos.above();
+                        count++;
+                    }
+                    System.out.println(count);
                 } 
             }
         });
