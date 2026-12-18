@@ -23,6 +23,9 @@ public class shoveldigging {
 
             if (state.is(BlockTags.MINEABLE_WITH_SHOVEL) == false)
                 return;
+
+             if (player.isCrouching() == false)
+            return;
                 
               System.out.println("shovelboii"); 
 
