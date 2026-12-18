@@ -1,13 +1,12 @@
 {
   "schemaVersion": 1,
   "id": "harvesthelper",
-  "version": "${version}",
+  "version": "1.0.0",
   "name": "harvesthelper",
-  "description": "",
-  "authors": [],
+  "description": "A mod that helps you harvest crops, chop wood and dig with a shovel faster.",
+  "authors": ["dorito6"],
   "contact": {},
   "license": "MIT",
-  "icon": "assets/harvesthelper/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
